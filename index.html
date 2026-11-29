@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Taste of Puerto Rico | Paseo Boricua, Humboldt Park</title>
+<meta name="description" content="Spin the wheel to discover Puerto Rican dishes at Papa's Cache Sabroso on Paseo Boricua in Chicago's Humboldt Park.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&family=Permanent+Marker&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#10233f; --red:#c8323c; --sky:#a9cde8; --green:#0b6e4f; --brown:#7a3b1d;
+  --ground:#eef4f9; --muted:#3d5470; --muted-light:#c9d8e8; --white:#fff;
+  --marker:'Permanent Marker',cursive; --sans:'Libre Franklin',Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--navy);font-family:var(--sans)}
+a{color:var(--green)} a:hover{color:var(--navy)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding-left:24px;padding-right:24px}
+.label{font:600 13px/1.3 var(--sans);letter-spacing:1.5px;text-transform:uppercase;color:var(--muted)}
+
+/* flag stripe */
+.stripe{height:10px;display:flex}
+.stripe span{flex:1}
+
+/* hero */
+.hero{padding-top:48px;padding-bottom:40px;display:flex;flex-wrap:wrap;gap:40px;align-items:center}
+.hero-text{flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:18px}
+.hero-tags{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.street-sign{background:var(--green);color:var(--white);font:400 15px/1 var(--marker);letter-spacing:1.5px;text-transform:uppercase;padding:8px 12px;border-radius:4px;box-shadow:inset 0 0 0 2px var(--green),inset 0 0 0 4px var(--white)}
+h1{margin:0;font:400 clamp(2.75rem,6vw,4.5rem)/1.05 var(--marker);text-transform:uppercase;letter-spacing:.5px}
+h1 span{color:var(--red)}
+.lede{margin:0;font-size:19px;line-height:1.6;max-width:34em}
+.jump{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;min-height:44px;font:600 15px var(--sans);text-decoration:none;border-bottom:2px solid var(--green)}
+.hero figure{flex:1 1 440px;min-width:0;margin:0;display:flex;flex-direction:column;gap:10px}
+.hero img{width:100%;height:400px;object-fit:cover;object-position:60% 40%;border-radius:6px;display:block}
+.hero figcaption{font:500 13px/1.5 var(--sans);color:var(--muted)}
+
+/* map */
+.paseo{background:var(--navy);color:var(--white);padding:36px 0 40px}
+.paseo .wrap{display:flex;flex-direction:column;gap:22px}
+.paseo-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;align-items:baseline}
+.paseo h2{margin:0;font:400 28px/1.1 var(--marker);text-transform:uppercase;letter-spacing:1px}
+.paseo-head p{margin:0;font:500 14px/1.5 var(--sans);color:var(--muted-light);max-width:46em}
+.street{position:relative;height:150px}
+.road{position:absolute;left:0;right:0;top:74px;height:12px;background:#2b3f5c;border-radius:6px}
+.road-line{position:absolute;left:0;right:0;top:79px;border-top:2px dashed #8aa0bb}
+.dir{position:absolute;top:98px;font:600 12px/1.4 var(--sans);letter-spacing:1px;text-transform:uppercase;color:var(--muted-light)}
+.dir.west{left:0} .dir.east{right:0;text-align:right}
+.flag{position:absolute;top:0}
+.flag.west{left:4%} .flag.east{right:4%}
+.flag-name{position:absolute;top:120px;font:600 13px/1.3 var(--sans);white-space:nowrap}
+.flag-name.west{left:4%} .flag-name.east{right:4%}
+.pin{position:absolute;left:70%;top:10px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px}
+.pin span{background:var(--white);color:var(--navy);font:600 13px/1.2 var(--sans);padding:7px 10px;border-radius:4px;white-space:nowrap}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;border-top:1px solid #2b3f5c;padding-top:22px}
+.facts div{display:flex;flex-direction:column;gap:6px}
+.facts strong{font:400 34px/1 var(--marker);color:var(--sky)}
+.facts span{font:500 14px/1.4 var(--sans);color:var(--muted-light)}
+
+/* wheel section */
+.game{padding-top:56px;padding-bottom:40px;display:flex;flex-direction:column;gap:32px}
+.game-head{display:flex;flex-direction:column;gap:8px}
+.game-head .label{color:var(--red);letter-spacing:2px}
+.game-head h2{margin:0;font:400 40px/1.05 var(--marker);text-transform:uppercase}
+.game-body{display:flex;flex-wrap:wrap;gap:40px;align-items:center}
+.wheel-area{flex:1 1 380px;min-width:0;display:flex;flex-direction:column;align-items:center;gap:20px}
+.wheel-wrap{position:relative;width:100%;max-width:420px;aspect-ratio:1}
+.pointer{position:absolute;left:50%;top:-12px;transform:translateX(-50%);z-index:2}
+.wheel{width:100%;height:100%;transition:transform 3.8s cubic-bezier(.12,.8,.18,1)}
+.wheel svg{display:block;width:100%;height:100%}
+.wheel text{font:400 17px var(--marker);text-transform:uppercase}
+.hub{position:absolute;inset:37%;border-radius:50%;background:var(--white);border:5px solid var(--navy);display:flex;align-items:center;justify-content:center;text-align:center;font:400 14px/1.1 var(--marker);letter-spacing:1px;pointer-events:none}
+.spin{min-height:48px;padding:0 32px;border:0;border-radius:4px;background:var(--red);color:var(--white);font:400 18px var(--marker);letter-spacing:1.5px;text-transform:uppercase;cursor:pointer}
+.spin:hover{background:var(--navy)}
+.spin:disabled{opacity:.7;cursor:default}
+
+.readout{flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:14px}
+.sign{background:var(--green);color:var(--white);border-radius:8px;padding:22px 26px;box-shadow:inset 0 0 0 4px var(--green),inset 0 0 0 7px var(--white),0 10px 24px rgba(16,35,63,.18)}
+.sign h3{margin:0;font:400 clamp(1.9rem,3.6vw,2.6rem)/1.1 var(--marker);text-transform:uppercase;letter-spacing:1px}
+.plate{align-self:flex-start;background:var(--brown);color:var(--white);border-radius:4px;padding:8px 14px;box-shadow:inset 0 0 0 2px var(--brown),inset 0 0 0 4px var(--white);font:600 13px/1.2 var(--sans);letter-spacing:1.5px;text-transform:uppercase}
+.desc{margin:4px 0 0;font-size:19px;line-height:1.65}
+.desc.prompt{font-style:italic}
+
+.dish-list{display:flex;flex-direction:column;gap:12px;border-top:2px solid var(--navy);padding-top:20px}
+.dish-list .chips{display:flex;flex-wrap:wrap;gap:10px}
+.dish-list button{min-height:44px;padding:0 18px;border-radius:4px;border:2px solid var(--navy);background:var(--white);color:var(--navy);font:600 15px var(--sans);cursor:pointer}
+.dish-list button:hover,.dish-list button[aria-pressed="true"]{background:var(--navy);color:var(--white)}
+
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding-top:24px;padding-bottom:40px;font:500 13px/1.5 var(--sans);color:var(--muted);border-top:1px solid var(--muted-light)}
+
+@media (max-width:640px){
+  .hero img{height:280px}
+  .flag-name,.dir{font-size:11px}
+  .pin{left:66%}
+  .pin span{font-size:12px}
+}
+@media (prefers-reduced-motion:reduce){.wheel{transition:none}}
+</style>
+</head>
+<body>
+
+<div class="stripe" aria-hidden="true">
+  <span style="background:#c8323c"></span><span style="background:#fff"></span><span style="background:#a9cde8"></span><span style="background:#fff"></span><span style="background:#c8323c"></span>
+</div>
+
+<header class="wrap hero">
+  <div class="hero-text">
+    <div class="hero-tags">
+      <span class="street-sign">W Division St</span>
+      <span class="label">Paseo Boricua · Humboldt Park, Chicago</span>
+    </div>
+    <h1>A Taste of<br><span>Puerto Rico</span></h1>
+    <p class="lede">Between two 59-foot steel flags, a half-mile of Division Street is the heart of Chicago’s Puerto Rican community. Spin the wheel to discover dishes that bring the island’s flavors to the table at Papa’s Cache Sabroso, a few doors from the eastern flag.</p>
+    <a class="jump" href="#wheel">Walk down to the wheel
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+    </a>
+  </div>
+  <figure>
+    <img src="images/humboldt-park-flag.jpg" alt="A green Luis Muñoz Marín Drive street sign beside the red and sky-blue steel Puerto Rican flag sculpture arching over Division Street">
+    <figcaption>The steel flag gateway to Paseo Boricua, installed in 1995 and named a Chicago landmark in 2022. Photo: [PHOTO CREDIT]</figcaption>
+  </figure>
+</header>
+
+<section class="paseo" aria-label="Map of Paseo Boricua on Division Street">
+  <div class="wrap">
+    <div class="paseo-head">
+      <h2>Find it on the Paseo</h2>
+      <p>The steel was chosen to honor the Puerto Ricans who came to Chicago to work in its steel mills and welding shops.</p>
+    </div>
+    <div class="street">
+      <div class="road"></div>
+      <div class="road-line"></div>
+      <div class="dir west">← West to the park</div>
+      <div class="dir east">East to Western Ave →</div>
+      <svg class="flag west" width="40" height="64" viewBox="0 0 40 64" aria-hidden="true"><rect x="3" y="2" width="4" height="62" fill="#c8323c"/><path d="M7 4 L37 10 L7 30 Z" fill="#a9cde8"/><path d="M9 34 Q22 32 36 38 M9 42 Q22 40 36 46 M9 50 Q22 48 36 54" stroke="#c8323c" stroke-width="3" fill="none"/></svg>
+      <div class="flag-name west">Flag · Mozart St</div>
+      <svg class="flag east" width="40" height="64" viewBox="0 0 40 64" aria-hidden="true"><rect x="3" y="2" width="4" height="62" fill="#c8323c"/><path d="M7 4 L37 10 L7 30 Z" fill="#a9cde8"/><path d="M9 34 Q22 32 36 38 M9 42 Q22 40 36 46 M9 50 Q22 48 36 54" stroke="#c8323c" stroke-width="3" fill="none"/></svg>
+      <div class="flag-name east">Flag · Artesian Ave</div>
+      <div class="pin">
+        <span>Papa’s Cache Sabroso · 2517 W</span>
+        <svg width="22" height="30" viewBox="0 0 22 30" aria-hidden="true"><path d="M11 29 C11 29 2 17 2 11 a9 9 0 0 1 18 0 c0 6 -9 18 -9 18Z" fill="#c8323c" stroke="#fff" stroke-width="2"/><circle cx="11" cy="11" r="3.2" fill="#fff"/></svg>
+      </div>
+    </div>
+    <div class="facts">
+      <div><strong>59 ft</strong><span>Height of each steel flag over Division Street</span></div>
+      <div><strong>½ mile</strong><span>Paseo Boricua, from Western to California Avenue</span></div>
+      <div><strong>1995</strong><span>The flags go up; landmark status follows in 2022</span></div>
+    </div>
+  </div>
+</section>
+
+<main id="wheel" class="wrap game">
+  <div class="game-head">
+    <span class="label">On the menu at 2517 W Division</span>
+    <h2>Spin the Paseo</h2>
+  </div>
+  <div class="game-body">
+    <section class="wheel-area" aria-label="Interactive food wheel">
+      <div class="wheel-wrap">
+        <svg class="pointer" width="34" height="30" viewBox="0 0 34 30" aria-hidden="true"><path d="M2 2 H32 L17 28 Z" fill="#c8323c" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg>
+        <div class="wheel" id="wheel-disc">
+          <svg id="wheel-svg" viewBox="-200 -200 400 400" role="img" aria-label="Food wheel with six Puerto Rican dishes"></svg>
+        </div>
+        <div class="hub">TASTE<br>THE<br>ISLAND</div>
+      </div>
+      <button class="spin" id="spin" type="button">Spin the wheel</button>
+    </section>
+
+    <section class="readout" aria-live="polite">
+      <span class="label">Your dish discovery</span>
+      <div class="sign"><h3 id="dish-title">Ready to explore?</h3></div>
+      <div class="plate" id="dish-plate">Next stop: Division St</div>
+      <p class="desc prompt" id="dish-description">Spin the wheel or pick a dish below to see what’s cooking.</p>
+    </section>
+  </div>
+
+  <nav class="dish-list" aria-label="Choose a dish">
+    <span class="label">Or pick a dish</span>
+    <div class="chips" id="chips"></div>
+  </nav>
+</main>
+
+<footer class="wrap">
+  <span>A food story from Humboldt Park, Chicago.</span>
+  <span>Created as an interactive journalism prototype.</span>
+</footer>
+
+<script>
+const dishes = [
+  {name:"Arroz con Gandules", lines:["Arroz con","Gandules"], description:"A Puerto Rican staple made with rice, pigeon peas, and a mix of seasonings."},
+  {name:"Jibarito", lines:["Jibarito"], description:"A Chicago favorite with Puerto Rican roots. Instead of bread, this sandwich uses crispy fried plantains. It’s usually packed with meat, lettuce, tomato, cheese, and garlic sauce."},
+  {name:"Pollo Chon", lines:["Pollo","Chon"], description:"One of Papa’s signature dishes. It’s rotisserie chicken seasoned with a special blend that gives it that familiar, savory lechón flavor."},
+  {name:"Tostones", lines:["Tostones"], description:"Green plantains sliced, smashed and fried until golden and crispy."},
+  {name:"Chuletas Fritas", lines:["Chuletas","Fritas"], description:"Fried pork chops seasoned and marinated with garlic, herbs, sofrito and other Puerto Rican spices."},
+  {name:"Yuca", lines:["Yuca"], description:"Yuca, also known as cassava, is a root vegetable with a soft, slightly chewy texture when cooked. It’s delicious served with garlic sauce or sautéed onions."}
+];
+const FILLS = ["#c8323c", "#ffffff", "#a9cde8"];
+const INKS  = ["#ffffff", "#10233f", "#10233f"];
+const SLICE = 360 / dishes.length;
+const R = 192;
+const NS = "http://www.w3.org/2000/svg";
+
+const svg = document.getElementById("wheel-svg");
+const disc = document.getElementById("wheel-disc");
+const spinBtn = document.getElementById("spin");
+const chipsBox = document.getElementById("chips");
+const title = document.getElementById("dish-title");
+const plate = document.getElementById("dish-plate");
+const desc = document.getElementById("dish-description");
+
+let rotation = 0, spinning = false;
+
+function el(tag, attrs) {
+  const node = document.createElementNS(NS, tag);
+  for (const k in attrs) node.setAttribute(k, attrs[k]);
+  return node;
+}
+
+function drawWheel() {
+  svg.appendChild(el("circle", {cx:0, cy:0, r:198, fill:"#10233f"}));
+  dishes.forEach((dish, i) => {
+    const a0 = (-90 + i * SLICE) * Math.PI / 180;
+    const a1 = (-90 + (i + 1) * SLICE) * Math.PI / 180;
+    const d = `M0 0 L${(R*Math.cos(a0)).toFixed(2)} ${(R*Math.sin(a0)).toFixed(2)} A${R} ${R} 0 0 1 ${(R*Math.cos(a1)).toFixed(2)} ${(R*Math.sin(a1)).toFixed(2)} Z`;
+    svg.appendChild(el("path", {d, fill:FILLS[i % 3], stroke:"#10233f", "stroke-width":3}));
+    const g = el("g", {transform:`rotate(${-90 + i * SLICE + SLICE / 2})`});
+    const two = dish.lines.length > 1;
+    dish.lines.forEach((line, j) => {
+      const t = el("text", {x:176, y: two ? (j === 0 ? -4 : 16) : 6, "text-anchor":"end", fill:INKS[i % 3]});
+      t.textContent = line;
+      g.appendChild(t);
+    });
+    svg.appendChild(g);
+  });
+}
+
+function showDish(index) {
+  title.textContent = dishes[index].name;
+  plate.textContent = "Served on Paseo Boricua";
+  desc.textContent = dishes[index].description;
+  desc.classList.remove("prompt");
+  chipsBox.querySelectorAll("button").forEach((b, i) => b.setAttribute("aria-pressed", i === index ? "true" : "false"));
+}
+
+function spin() {
+  if (spinning) return;
+  spinning = true;
+  spinBtn.disabled = true;
+  spinBtn.textContent = "Spinning…";
+  title.textContent = "Spinning…";
+
+  const target = Math.floor(Math.random() * dishes.length);
+  const jitter = (Math.random() - 0.5) * (SLICE * 0.66);
+  const want = ((360 - (target * SLICE + SLICE / 2 + jitter)) % 360 + 360) % 360;
+  const base = rotation - (((rotation % 360) + 360) % 360);
+  rotation = base + 360 * (5 + Math.floor(Math.random() * 3)) + want;
+  disc.style.transform = `rotate(${rotation}deg)`;
+
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  setTimeout(() => {
+    spinning = false;
+    spinBtn.disabled = false;
+    spinBtn.textContent = "Spin the wheel";
+    showDish(target);
+  }, reduced ? 50 : 3850);
+}
+
+dishes.forEach((dish, i) => {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.textContent = dish.name;
+  b.setAttribute("aria-pressed", "false");
+  b.addEventListener("click", () => { if (!spinning) showDish(i); });
+  chipsBox.appendChild(b);
+});
+
+spinBtn.addEventListener("click", spin);
+drawWheel();
+</script>
+</body>
+</html>
